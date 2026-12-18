@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://vanellieduarda-dev.github.io/sitemap.xml
