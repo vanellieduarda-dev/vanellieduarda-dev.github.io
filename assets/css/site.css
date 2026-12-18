@@ -1,3 +1,9 @@
+/* Fontes críticas locais (mesmas famílias/pesos do Google Fonts): sem round-trip externo, menos troca de fonte e CLS */
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:600;font-display:swap;src:url(../fonts/cormorant-garamond-italic-600.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500 700;font-display:swap;src:url(../fonts/cormorant-garamond-normal-500.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:600;font-display:swap;src:url(../fonts/fraunces-italic-600.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:500 900;font-display:swap;src:url(../fonts/fraunces-normal-500_900.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(../fonts/inter-normal-400.woff2) format('woff2')}
 :root{--bege:#F3E9DC;--rose:#B76E79;--roseprof:#7A3B47;--blush:#E8C4C4;--preto:#161312;--bg:var(--bege);--fg:var(--preto);--card:var(--bege);--mut:var(--roseprof);--line:#16131226;--pad:5vw}
 [data-theme=dark]{--bg:#161312;--fg:#F3E9DC;--card:var(--preto);--mut:#E8C4C4;--line:#F3E9DC2e}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;line-height:1.6;transition:background .3s,color .3s;overflow-x:clip}
@@ -528,3 +534,15 @@ body.wa-aberto .float-wa{opacity:0;pointer-events:none;transform:translateY(14px
  .demo-detalhes,.demo-detalhes li,.demo-detalhes span,.demo-detalhes strong{min-width:0}
  .demo-detalhes span,.demo-detalhes strong{overflow-wrap:break-word}
 }
+
+/* CLS mobile: reserva de espaço do hero/header sem mudar o visual aprovado */
+.logo img{aspect-ratio:360/251}
+@media(max-width:700px){
+ .hero h1{min-height:1.84em}
+ .hero .readout{min-height:3.2em}
+ .hero .cargo{min-height:1.6em}
+ .hero .lead{min-height:4.8em}
+ .logo img{width:49px}
+}
+@media(max-width:380px){.logo img{width:43px}}
+.hero h1{text-wrap:wrap}

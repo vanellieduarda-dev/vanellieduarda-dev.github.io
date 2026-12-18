@@ -42,7 +42,8 @@ function pintarNome(tempo){
    const k=Math.min(1,Math.max(perto,progresso*.85*onda+.28*respiro*(1-progresso)));
    maior=Math.max(maior,k);
    l.style.transform=`translateY(${(-12*k).toFixed(1)}px) scale(${(1+.14*k).toFixed(3)}) rotate(${(-2.5*k).toFixed(2)}deg)`;
-   l.style.fontVariationSettings=`"wght" ${Math.round(480+440*k)}, "opsz" ${Math.round(40+104*k)}`;
+   /* Vanelli itálica tem peso fixo: variar o eixo nela alarga a palavra e quebra a linha do hero (CLS) */
+   if(!l.parentElement.matches('.palavra:nth-child(2)'))l.style.fontVariationSettings=`"wght" ${Math.round(480+440*k)}, "opsz" ${Math.round(40+104*k)}`;
    l.style.color=k>.55?(document.documentElement.dataset.theme==='dark'?'var(--blush)':'var(--roseprof)'):'';
   });
   if(readout)readout.textContent=`peso ${Math.round(480+440*maior)} · respiro ${Math.round(40+104*maior)}`;
