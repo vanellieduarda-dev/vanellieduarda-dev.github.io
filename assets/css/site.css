@@ -546,3 +546,5 @@ body.wa-aberto .float-wa{opacity:0;pointer-events:none;transform:translateY(14px
 }
 @media(max-width:380px){.logo img{width:43px}}
 .hero h1{text-wrap:wrap}
+
+.footer-nav{margin:.9rem 0;line-height:2}.footer-nav a{color:inherit;text-underline-offset:3px}.related-links{padding-top:3rem;padding-bottom:3rem}
